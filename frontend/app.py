@@ -56,6 +56,7 @@ with st.sidebar:
 # =============================================================
 st.title("🔍 Fake News Detector")
 st.caption("Powered by RoBERTa + Attention Visualization + Gradient XAI + LIME")
+st.warning("Research prototype: estimates textual patterns, not verified facts. Missing speaker/context metadata is marked unknown.")
 
 # Input
 text = st.text_area(
@@ -164,7 +165,7 @@ if analyze_btn:
         # -------------------------------------------------------
         tokens = data.get("tokens", [])
         if tokens:
-            st.subheader("🎨 Attention Heatmap")
+            st.subheader("🎨 Attention Heatmap (RoBERTa)")
             st.caption("Color intensity = how much RoBERTa attended to each word when making its decision.")
 
             words  = [t["token"] for t in tokens]
@@ -217,7 +218,7 @@ if analyze_btn:
         with col_left:
             gradient_words = data.get("gradient_words", [])
             if gradient_words:
-                st.subheader("🧠 Gradient Word Importance")
+                st.subheader("🧠 Gradient Word Importance (RoBERTa)")
                 st.caption("Which words pushed RoBERTa toward FAKE vs REAL.")
 
                 gdf    = pd.DataFrame(gradient_words).sort_values("impact", ascending=True)
@@ -247,7 +248,7 @@ if analyze_btn:
         with col_right:
             lime_words = data.get("lime", [])
             if lime_words:
-                st.subheader("🔬 LIME Explanation")
+                st.subheader("🔬 LIME Explanation (TF-IDF baseline)")
                 st.caption("Local explanation — word importance for this specific prediction.")
 
                 ldf    = pd.DataFrame(lime_words).sort_values("impact", ascending=True)
