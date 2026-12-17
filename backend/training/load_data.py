@@ -1,5 +1,8 @@
 import pandas as pd
 import os
+import sys
+sys.path.insert(0, os.path.abspath('.'))
+from backend.app.preprocessing.format_input import format_input
 
 COLUMNS = [
     "id", "label", "text", "subject", "speaker",
@@ -21,13 +24,8 @@ def process(df):
     df["context"] = df["context"].fillna("unknown").str.strip()
     df["text"]    = df["text"].fillna("").str.strip()
 
-    df["enriched_text"] = (
-        "Speaker: "   + df["speaker"] + ". " +
-        "Party: "     + df["party"]   + ". " +
-        "Job: "       + df["job"]     + ". " +
-        "Subject: "   + df["subject"] + ". " +
-        "Context: "   + df["context"] + ". " +
-        "Statement: " + df["text"]
+    df["enriched_text"] = df.apply(
+        lambda row: format_input(row["text"], row.to_dict()), axis=1
     )
 
     return df[["enriched_text", "binary_label"]].rename(

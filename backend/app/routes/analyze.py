@@ -1,5 +1,7 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing import Optional
+from backend.app.preprocessing.format_input import format_input
 from backend.app.model.predictor import RobertaPredictor, BaselinePredictor
 from backend.app.xai.attention_viz import get_attention_scores
 from backend.app.xai.shap_explainer import (
@@ -20,6 +22,7 @@ print("All models ready.")
 
 class AnalyzeRequest(BaseModel):
     text:     str
+    metadata: Optional[dict[str, str]] = Field(default=None)
     use_bert: bool = True   # kept as True for RoBERTa (same flag, new model)
 
 
@@ -32,11 +35,14 @@ async def analyze(req: AnalyzeRequest):
     if len(req.text) > 5000:
         raise HTTPException(status_code=400, detail="Text too long (max 5000 chars)")
 
-    cleaned = clean_text(req.text)
+    formatted = format_input(req.text, req.metadata)
+    if len(formatted) > 10000:
+        raise HTTPException(status_code=400, detail="Combined input too long")
+    cleaned = clean_text(formatted)
 
     # --- Prediction ---
     if req.use_bert:
-        prediction = roberta_predictor.predict(req.text)
+        prediction = roberta_predictor.predict(formatted)
         model_used = "RoBERTa (Fine-tuned)"
     else:
         result = baseline_predictor.predict(req.text)
@@ -79,6 +85,8 @@ async def analyze(req: AnalyzeRequest):
         "real_prob":       prediction["real_prob"],
         "confidence":      prediction["confidence"],
         "model_used":      model_used,
+        "explanation_models": {"tokens": "RoBERTa", "gradient_words": "RoBERTa", "lime": "TF-IDF + Logistic Regression"},
+        "limitations": "Scores are model estimates, not verified truth; missing metadata is marked unknown.",
         "tokens":          tokens,           # attention heatmap data
         "gradient_words":  gradient_words,   # roberta gradient importance
         "lime":            lime_words,        # lime word importance

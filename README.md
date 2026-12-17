@@ -8,7 +8,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
-**Detect fake news and understand exactly why — powered by RoBERTa, Attention Visualization, Gradient XAI, and LIME.**
+**Estimate statement-level classification and inspect model signals — powered by RoBERTa, Attention Visualization, Gradient XAI, and LIME.**
 
 </div>
 
@@ -157,8 +157,8 @@ Fake_News_Detector/
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/yourusername/fake-news-detector.git
-cd fake-news-detector
+git clone https://github.com/satyam4896/Fake-News-Detector-With-XAI.git
+cd Fake-News-Detector-With-XAI
 ```
 
 ### 2. Create virtual environment
@@ -212,6 +212,10 @@ Open **http://localhost:8501** 🎉
 
 ---
 
+## Limitations and evaluation status
+
+This is a research classifier, not a fact-checking service. Attention and attribution are model signals, not definitive explanations or source verification. LIME explains the TF-IDF baseline; attention and gradient explanations describe RoBERTa, irrespective of the selected classifier. Training and serving now share the metadata field format; omitted fields are shown as `unknown`. The historical evaluation below used enriched inputs, and should not be treated as measured performance on statement-only requests. Retrain with the supplied pipeline and separately evaluate the unknown-metadata setting before reporting new metrics.
+
 ## 📊 Model Performance
 
 | Model | Accuracy | F1 (Fake) | F1 (Real) |
@@ -223,6 +227,10 @@ Open **http://localhost:8501** 🎉
 > Trained on [LIAR dataset](https://www.cs.ucsb.edu/~william/paper/liar_dataset.pdf) — 12,836 short political statements with 6-class labels collapsed to binary (fake / real).
 
 ---
+
+## Tests
+
+Run `python -m pytest tests -q` from the repository root for input-format checks.
 
 ## 🧪 API Reference
 
@@ -322,7 +330,7 @@ git push origin feature/your-feature
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE) for details.
+A repository license has not yet been confirmed; consult the author before redistribution.
 
 ---
 
