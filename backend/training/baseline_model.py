@@ -44,6 +44,7 @@ print("Training Naive Bayes...")
 nb_pipeline.fit(X_train, y_train)
 
 # --- Evaluate ---
+os.makedirs("backend/saved_models", exist_ok=True)
 for name, model in [("Logistic Regression", lr_pipeline), ("Naive Bayes", nb_pipeline)]:
     preds = model.predict(X_test)
     print(f"\n{'='*40}")
