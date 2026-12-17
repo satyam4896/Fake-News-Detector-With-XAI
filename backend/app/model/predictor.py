@@ -83,6 +83,7 @@ class BaselinePredictor:
 
         return {
             "label":     "FAKE" if label == 1 else "REAL",
+            "verdict":   "LIKELY FAKE" if probs[1] >= .75 else ("POSSIBLY MISLEADING" if probs[1] >= .45 else "LIKELY REAL"),
             "fake_prob": round(probs[1] * 100, 1),
             "real_prob": round(probs[0] * 100, 1),
             "confidence": round(max(probs) * 100, 1)
